@@ -58,11 +58,8 @@ struct ContentView: View {
                         .padding(.horizontal, 18)
 
                     styleSelector
-
                     colorSelector
-
                     settingsPanel
-
                     saveButton
 
                     Text("SAMWALL • CREATE YOUR WORLD")
@@ -161,7 +158,10 @@ struct ContentView: View {
             RoundedRectangle(cornerRadius: 30)
                 .stroke(.white.opacity(0.13), lineWidth: 1)
         }
-        .shadow(color: colors[0].opacity(0.25), radius: 25)
+        .shadow(
+            color: colors[selectedColor][0].opacity(0.25),
+            radius: 25
+        )
     }
 
     private var styleSelector: some View {
@@ -424,7 +424,10 @@ struct WallpaperCanvas: View {
                                 .black
                             ]),
                             startPoint: .zero,
-                            endPoint: CGPoint(x: size.width, y: size.height)
+                            endPoint: CGPoint(
+                                x: size.width,
+                                y: size.height
+                            )
                         )
                     )
 
@@ -457,7 +460,11 @@ struct WallpaperCanvas: View {
 
             path.move(to: CGPoint(x: 0, y: baseY))
 
-            for x in stride(from: 0.0, through: Double(size.width), by: 8) {
+            for x in stride(
+                from: 0.0,
+                through: Double(size.width),
+                by: 8
+            ) {
                 let wave =
                     sin(x / 100 + time + phase) * 35 * intensity +
                     cos(x / 180 - time * 0.6) * 25
@@ -467,7 +474,9 @@ struct WallpaperCanvas: View {
                 )
             }
 
-            path.addLine(to: CGPoint(x: size.width, y: size.height))
+            path.addLine(
+                to: CGPoint(x: size.width, y: size.height)
+            )
             path.addLine(to: CGPoint(x: 0, y: size.height))
             path.closeSubpath()
 
@@ -521,7 +530,10 @@ struct WallpaperCanvas: View {
                         colors[(i + 1) % colors.count].opacity(0.2),
                         .clear
                     ]),
-                    center: CGPoint(x: x - radius * 0.2, y: y - radius * 0.2),
+                    center: CGPoint(
+                        x: x - radius * 0.2,
+                        y: y - radius * 0.2
+                    ),
                     startRadius: 0,
                     endRadius: radius
                 )
@@ -545,11 +557,16 @@ struct WallpaperCanvas: View {
                 cos(seed * 7.233) * 0.5 + 0.5
             ) * size.height
 
-            let y = (initialY - time * (15 + seed.truncatingRemainder(dividingBy: 30)))
-                .truncatingRemainder(dividingBy: size.height)
+            let y = (
+                initialY - time * (
+                    15 + seed.truncatingRemainder(dividingBy: 30)
+                )
+            )
+            .truncatingRemainder(dividingBy: size.height)
 
-            let radius = (2 + (seed.truncatingRemainder(dividingBy: 5))) *
-                intensity
+            let radius = (
+                2 + seed.truncatingRemainder(dividingBy: 5)
+            ) * intensity
 
             let rect = CGRect(
                 x: x,
@@ -561,7 +578,9 @@ struct WallpaperCanvas: View {
             context.fill(
                 Path(ellipseIn: rect),
                 with: .color(
-                    colors[i % colors.count].opacity(0.3 + intensity * 0.7)
+                    colors[i % colors.count].opacity(
+                        0.3 + intensity * 0.7
+                    )
                 )
             )
         }
@@ -579,8 +598,10 @@ struct WallpaperCanvas: View {
 
         for i in 0..<12 {
             let angle = Double(i) * .pi / 6 + time * 0.15
-            let distance = Double(min(size.width, size.height)) *
-                (0.12 + Double(i) * 0.035)
+
+            let distance = Double(
+                min(size.width, size.height)
+            ) * (0.12 + Double(i) * 0.035)
 
             let x = center.x + cos(angle) * distance
             let y = center.y + sin(angle) * distance
@@ -610,21 +631,34 @@ struct WallpaperCanvas: View {
         }
 
         for i in 0..<90 {
-            let x = (Double(i) * 73.17).truncatingRemainder(
+            let x = (
+                Double(i) * 73.17
+            ).truncatingRemainder(
                 dividingBy: Double(size.width)
             )
 
-            let y = (Double(i) * 137.31).truncatingRemainder(
+            let y = (
+                Double(i) * 137.31
+            ).truncatingRemainder(
                 dividingBy: Double(size.height)
             )
 
-            let twinkle = 0.35 + 0.65 * abs(sin(time + Double(i)))
+            let twinkle = 0.35 + 0.65 * abs(
+                sin(time + Double(i))
+            )
 
-            let rect = CGRect(x: x, y: y, width: 2, height: 2)
+            let rect = CGRect(
+                x: x,
+                y: y,
+                width: 2,
+                height: 2
+            )
 
             context.fill(
                 Path(ellipseIn: rect),
-                with: .color(.white.opacity(twinkle * intensity))
+                with: .color(
+                    .white.opacity(twinkle * intensity)
+                )
             )
         }
     }
